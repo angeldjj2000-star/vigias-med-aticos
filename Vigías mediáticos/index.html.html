@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vigías Mediáticos - Colegio Francisco de Paula Santander</title>
+  <style>
+    :root{
+      --bg:#eef6fb; --card:#ffffff; --muted:#586370; --accent:#0052d4; --cta:#ff7a59;
+      --radius:14px; --maxw:1100px; --pad:20px; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#0b2838}
+    .site{max-width:var(--maxw);margin:28px auto;padding:12px}
+
+    /* Header / Hero */
+    header{background:linear-gradient(135deg,var(--accent),#65c7f7);color:white;border-radius:16px;padding:28px;display:flex;gap:20px;align-items:center}
+    .logo-wrap{width:92px;height:92px;border-radius:12px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .logo-wrap img{width:84px;height:84px;object-fit:contain;border-radius:8px;display:block}
+    .hero-text{flex:1}
+    .hero-title{font-size:40px;line-height:1;margin:0 0 8px}
+    .hero-sub{font-size:16px;margin:0 0 14px;opacity:0.95}
+    nav{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+    /* apply CTA color to the three nav links */
+    nav a{color:white;text-decoration:none;padding:10px 14px;border-radius:10px;background:var(--cta);font-weight:700}
+
+    /* Sections */
+    section{margin-top:22px}
+    h2{color:var(--accent);font-size:26px;margin:0 0 12px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(11,36,48,0.06);margin-bottom:14px}
+    .subgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .subgrid .card{margin:0}
+
+    /* Últimas noticias grid (with image placeholder for noticia1) */
+    .newsgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .news-card{position:relative;overflow:hidden;border-radius:12px}
+    .news-card .content{padding:18px;background:linear-gradient(180deg,rgba(255,255,255,0.98),rgba(255,255,255,0.95));}
+    .news-card h3{margin:8px 0}
+    .news-card p.small{color:var(--muted);font-size:14px}
+    .btn-small{display:inline-block;margin-top:10px;padding:8px 12px;border-radius:8px;background:var(--cta);color:white;text-decoration:none;font-weight:600}
+    .news-image{width:100%;height:160px;background:#e9f2fb;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600}
+    .news-image img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* Equipo: horizontal lineal rows */
+    .team-list{display:flex;flex-direction:column;gap:12px}
+    .member-row{display:flex;gap:14px;align-items:flex-start;padding:12px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.98),white);box-shadow:0 6px 18px rgba(4,20,40,0.04)}
+    .avatar{width:64px;height:64px;border-radius:10px;background:linear-gradient(135deg,#dfeefe,#cde8ff);display:flex;align-items:center;justify-content:center;font-weight:700;color:#05324a}
+    .member-info h4{margin:0 0 6px}
+    .member-info p{margin:0;color:#234250}
+
+    footer{margin-top:26px;padding:18px;text-align:center;color:#0b2838}
+
+    /* small comment styles */
+    .likes-comments{margin-top:12px;border-top:1px solid #f0f4f8;padding-top:12px}
+    .like-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:linear-gradient(90deg,rgba(255,122,89,0.12),rgba(0,82,212,0.06));cursor:pointer;border:1px solid rgba(0,0,0,0.03)}
+    .comment-list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+    .comment{background:#f6fbff;padding:8px;border-radius:8px;border:1px solid rgba(0,82,212,0.03)}
+    .comment-input{display:flex;gap:8px;margin-top:8px}
+    .comment-input input{flex:1;padding:8px;border-radius:8px;border:1px solid #dfeaf6}
+    .comment-input button{padding:8px 12px;border-radius:8px;background:var(--cta);color:white;border:none}
+
+    /* responsive */
+    @media(max-width:900px){
+      header{flex-direction:column;align-items:flex-start}
+      .subgrid{grid-template-columns:1fr}
+      .member-row{flex-direction:row}
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+
+    <header class="hero">
+      <div class="logo-wrap">
+        
+       <img id="logo-img" src="Logo Colegio.jpg" alt="Logo Colegio">
+ 
+        <div id="logo-initials" style="display:none;font-size:20px;color:white;font-weight:800">CFPS</div>
+      </div>
+
+      <div class="hero-text">
+        <h1 class="hero-title">¡Somos, Vigías Mediáticos!</h1>
+        <p class="hero-sub">Bienvenido al Mundo de la Comunicación y el consumo responsable de contenidos mediático-digitales. Sumérgete en un espacio interactivo que ofrece noticias, clips, videos, material noticioso, publicitario y podcasts. ¡Descubre y participa en nuestra plataforma!</p>
+        <nav>
+          <a href="#mision">Nuestra Misión</a>
+          <a href="#ultimas">Últimas Noticias</a>
+          <a href="#equipo">Equipo</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Nuestra Misión con subtítulos -->
+    <section id="mision">
+      <h2>Nuestra Misión</h2>
+      <div class="card">
+        <div class="subgrid">
+          <div>
+            <h3>Información</h3>
+            <p>Buscamos promover el interés y la comprensión de los medios de comunicación en nuestra comunidad educativa a través de artículos, videos y podcasts; aspiramos a enriquecer el aprendizaje y la interacción con el mundo de la información. Hacemos seguimiento a noticias y piezas publicitarias para evaluar sesgos, desinformación, noticias falsas y manipulación de la información.</p>
+          </div>
+
+          <div>
+            <h3>Noticias</h3>
+            <p>En este espacio exploramos el género noticioso como uno de los escenarios más polémicos e interesantes a partir del cual construir reflexiones acerca de nuestra identidad latinoamericana con el grado 9o.</p>
+          </div>
+
+          <div>
+            <h3>Publicidad</h3>
+            <p>Uno de los géneros más interesantes para explorar en nuestro observatorio es la publicidad. En esta ocasión grado 8vo nos presenta una perspeciva interesante de la publicidad como vehículo de mensajes poderosos acerca de la noción de identidad en nuesto país y de cómo podermos refelxionar acerca de ello.</p>
+          </div>
+
+          <div>
+            <h3>Participación</h3>
+            <p>Fomentamos la participación activa de nuestra comunidad estudiantil y docente a través de la participación en eventos y la publicación y divulgación de nuestras experiencias. Crear un espacio de diálogo y reflexión es fundamental para el desarrollo de una cultura mediática consciente y crítica.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Últimas Noticias: links a otras páginas (noticia1..3) -->
+    <section id="ultimas">
+      <h2>Últimas Noticias</h2>
+      <div class="newsgrid">
+        <article class="news-card card" id="card-not1">
+        <div class="noticia">
+    <img src="C:\Users\yinet\Desktop\Carpeta de bloks\Imagen 1.jpg" alt="Noticia 1" width="300">
+</div>
+
+          <div class="content">
+            <h3>Explora los shorts sobre educación mediática, grado 9o</h3>
+            <p class="small">Aquí encontrarás contenido producido por los y las estudiantes de grado 9o. Te haz pregutado ¿Qué es un reel? ¿Qué es una página web? ¿Qué...</p>
+            <a class="btn-small" href="noticia1.html">Leer más</a>
+
+            <!-- Likes & comments -->
+            <div class="likes-comments" style="margin-top:12px">
+              <div style="display:flex;gap:12px;align-items:center">
+                <button class="like-btn" id="like-noticia1">❤ <span id="likes-noticia1">0</span></button>
+              </div>
+              <div class="comment-list" id="comments-noticia1"></div>
+              <div class="comment-input">
+                <input id="input-noticia1" placeholder="Escribe un comentario...">
+                <button id="addc-noticia1">Agregar</button>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        <article class="news-card card">
+          <div class="content">
+            <h3>Explora contenido multimedia educativo en Colegio Francisco de Paula Santander</h3>
+            <p class="small">La educación ha evolucionado significativamente en las últimas décadas. Hoy en día, el uso de contenido multimedia en las aulas se ha...</p>
+            <a class="btn-small" href="noticia2.html">Leer más</a>
+
+            <!-- Likes & comments for noticia2 -->
+            <div class="likes-comments">
+              <div style="display:flex;gap:12px;align-items:center">
+                <button class="like-btn" id="like-noticia2">❤ <span id="likes-noticia2">0</span></button>
+              </div>
+              <div class="comment-list" id="comments-noticia2"></div>
+              <div class="comment-input">
+                <input id="input-noticia2" placeholder="Escribe un comentario...">
+                <button id="addc-noticia2">Agregar</button>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        <article class="news-card card">
+          <div class="content">
+            <h3>Aprende comunicación mediática: noticias, podcast y anuncios</h3>
+            <p class="small">La comunicación mediática es una herramienta poderosa en el mundo actual. Desde las noticias que leemos hasta los podcasts que escuchamos...</p>
+            <a class="btn-small" href="noticia3.html">Leer más</a>
+
+            <!-- Likes & comments for noticia3 -->
+            <div class="likes-comments">
+              <div style="display:flex;gap:12px;align-items:center">
+                <button class="like-btn" id="like-noticia3">❤ <span id="likes-noticia3">0</span></button>
+              </div>
+              <div class="comment-list" id="comments-noticia3"></div>
+              <div class="comment-input">
+                <input id="input-noticia3" placeholder="Escribe un comentario...">
+                <button id="addc-noticia3">Agregar</button>
+              </div>
+            </div>
+
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Equipo ahora en filas horizontales -->
+    <section id="equipo">
+      <h2>Equipo</h2>
+      <div class="card">
+        <h3>Conoce a Nuestro Equipo</h3>
+        <div class="team-list" style="margin-top:12px">
+
+          <div class="member-row">
+            <div class="avatar">DL</div>
+            <div class="member-info">
+              <h4>Equipo base — Diana María Lozano Prat</h4>
+              <p>Ha terminado sus estudios doctorales en Educación en la Universidad Distrital Francisco José de Caldas centrándose en la comprensión de los lenguajes digitales y sus dinámicas de poder. Posee una Maestría en Comunicación-Educación y se especializa en procesos de alfabetización, con formación en Lenguas Modernas. Como docente en la Secretaría de Educación Distrital de Bogotá y a nivel universitario 2017, enseña comunicación, educación y escritura. Su actual investigación doctoral, "Observatorio mediático escolar, un espacio para la lectura, comprensión y apropiación de los lenguajes mediáticos y su relación con el poder" examina la alfabetización mediática crítica en el Colegio Francisco de Paula Santander, fomentando la capacidad de los estudiantes para analizar los mensajes mediáticos. El estudio resalta la importancia de la alfabetización mediática crítica en la redefinición de la educación, la comunicación y la ciudadanía frente a los discursos hegemónicos.</p>
+            </div>
+          </div>
+
+          <div class="member-row">
+            <div class="avatar">V</div>
+            <div class="member-info">
+              <h4>Valentina Loaiza Moyano (903)</h4>
+              <p>Tengo 14 años, estoy en grado 9o y lo que me gusta del proyecto es que ayuda a los y las jóvenes a crear conciencia y enseñar sobre el uso de las redes sociales.</p>
+            </div>
+          </div>
+
+          <div class="member-row">
+            <div class="avatar">S</div>
+            <div class="member-info">
+              <h4>Sara Garzón (901)</h4>
+              <p>Tengo 15 años, me llamo Sara Daniela Garzón Rivero y lo que me gusta de este proyecto es que es muy educativo y nos ayuda mucho a entender los entornos comunicativos y reconocer también sesgos en las noticias, entre otras muchas cosas.</p>
+            </div>
+          </div>
+
+          <div class="member-row">
+            <div class="avatar">AD</div>
+            <div class="member-info">
+              <h4>Ángel David Jiménez (901)</h4>
+              <p></p>
+            </div>
+          </div>
+
+          <div class="member-row">
+            <div class="avatar">SB</div>
+            <div class="member-info">
+              <h4>Sebastián Barrera (901)</h4>
+              <p>Yo soy Sebastián barrera peña, tengo 14 años; lo que me gusta de este proyecto brinda una ayuda para un correcto uso del lenguaje, así se podría incorporarlo de buena manera.</p>
+            </div>
+          </div>
+
+          <div class="member-row">
+            <div class="avatar">DA</div>
+            <div class="member-info">
+              <h4>Danna Alegría (901)</h4>
+              <p></p>
+            </div>
+          </div>
+
+          <div class="member-row">
+            <div class="avatar">MT</div>
+            <div class="member-info">
+              <h4>Miguel Trujillo (901)</h4>
+              <p>Yo soy Miguel Angel Trujillo Mojica, tengo 15 años; la característica que más me gusta de este proyecto es la ayuda que brinda a los jóvenes para la tecnología, aprender su manejo y lenguaje, así se podría incorporar de una mejor manera.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>Contacto: dianalozano2@gmail.com • Calle 23 sur No. 27-27 • Bogotá, Colombia</p>
+      <p>© 2035 Vigías Mediáticos - Colegio Francisco de Paula Santander. Powered and secured by Wix</p>
+    </footer>
+
+  </div>
+
+  <!-- Hidden file inputs for uploading preview locally (use these to set the logo and noticia1 image) -->
+  <input type="file" id="file-logo" accept="image/*" style="display:none">
+  <input type="file" id="file-not1" accept="image/*" style="display:none">
+
+  <script>
+    // Image upload preview (client-side only)
+    function handleFileInput(fileInput, imgWrapId, initialsId){
+      const file = fileInput.files && fileInput.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e){
+        const data = e.target.result;
+        if(imgWrapId === 'img-wrap-not1'){
+          const wrap = document.getElementById(imgWrapId);
+          wrap.innerHTML = '<img src="'+data+'" alt="Noticia imagen">';
+        } else if(imgWrapId === 'logo-img'){
+          document.getElementById('logo-img').src = data;
+          document.getElementById('logo-img').style.display = 'block';
+          document.getElementById('logo-initials').style.display = 'none';
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.addEventListener('keydown', function(e){
+      // quick keys: L -> open logo picker; 1 -> open noticia1 picker (only for testing local)
+      if(e.key === 'L' || e.key === 'l'){ document.getElementById('file-logo').click(); }
+      if(e.key === '1'){ document.getElementById('file-not1').click(); }
+    });
+
+    document.getElementById('file-logo').addEventListener('change', function(){ handleFileInput(this, 'logo-img'); });
+    document.getElementById('file-not1').addEventListener('change', function(){ handleFileInput(this, 'img-wrap-not1'); });
+
+    // Likes & comments (localStorage demo)
+    (function(){
+      const ids = ['noticia1','noticia2','noticia3'];
+      ids.forEach(id=>{
+        const likeBtn = document.getElementById('like-'+id);
+        const likeBtnAlt = document.getElementById('like-'+id) || document.getElementById('like-'+id);
+      });
+
+      // map buttons
+      const map = [
+        {like:'like-noticia1',likes:'likes-noticia1',input:'input-noticia1',add:'addc-noticia1',comments:'comments-noticia1'},
+        {like:'like-noticia2',likes:'likes-noticia2',input:'input-noticia2',add:'addc-noticia2',comments:'comments-noticia2'},
+        {like:'like-noticia3',likes:'likes-noticia3',input:'input-noticia3',add:'addc-noticia3',comments:'comments-noticia3'},
+      ];
+
+      map.forEach(m=>{
+        // init likes
+        const likesEl = document.getElementById(m.likes);
+        const stored = localStorage.getItem(m.likes);
+        if(stored) likesEl.textContent = stored;
+        const likeBtn = document.getElementById(m.like);
+        likeBtn && likeBtn.addEventListener('click', ()=>{
+          let v = parseInt(likesEl.textContent||'0'); v++; likesEl.textContent = v; localStorage.setItem(m.likes, v);
+        });
+
+        // comments
+        renderComments(m.comments);
+        const addBtn = document.getElementById(m.add);
+        addBtn && addBtn.addEventListener('click', ()=> addComment(m));
+        const input = document.getElementById(m.input);
+        input && input.addEventListener('keyup', function(e){ if(e.key==='Enter') addComment(m); });
+      });
+
+      function addComment(m){
+        const input = document.getElementById(m.input);
+        const val = input.value.trim(); if(!val) return alert('Escribe un comentario.');
+        const key = 'comments-'+m.input;
+        const list = JSON.parse(localStorage.getItem(key)||'[]');
+        list.push({text:val, date:new Date().toLocaleString()});
+        localStorage.setItem(key, JSON.stringify(list));
+        input.value=''; renderComments(m.comments);
+      }
+
+      function renderComments(containerId){
+        const container = document.getElementById(containerId);
+        if(!container) return;
+        const key = 'comments-'+containerId.replace('comments-','input-');
+        const list = JSON.parse(localStorage.getItem(key)||'[]');
+        container.innerHTML='';
+        list.slice().reverse().forEach(c=>{
+          const div = document.createElement('div'); div.className='comment';
+          div.innerHTML = '<strong class="small">Estudiante</strong><div style="font-size:12px;color:#6b8894">'+escapeHtml(c.date)+'</div><p>'+escapeHtml(c.text)+'</p>';
+          container.appendChild(div);
+        });
+      }
+
+      function escapeHtml(s){ return String(s).replace(/[&<>\"']/g, function(m){return ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":"&#039;"})[m]; }); }
+    })();
+  </script>
+</body>
+</html>

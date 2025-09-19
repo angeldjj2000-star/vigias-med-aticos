@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vigías Mediáticos - Colegio Francisco de Paula Santander</title>
+  <meta name="description" content="Observatorio mediático escolar: noticias, publicidad, podcasts y más." />
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa7b2; --accent:#1fb6ff; --accent2:#ff7a59; --accent3:#7efc6e;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px; --gap:18px; --maxw:1100px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; background:linear-gradient(180deg,#071022 0%, #071b2e 60%); color:#e6f0f6; -webkit-font-smoothing:antialiased}
+    .container{max-width:var(--maxw); margin:28px auto; padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;color:#042033}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:0;color:var(--muted)}
+    nav ul{display:flex;gap:10px;list-style:none;padding:0;margin:0}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px}
+    nav a:hover{background:var(--glass);color:var(--accent)}
+
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:20px;margin-top:28px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:var(--radius);box-shadow:0 6px 24px rgba(8,12,20,0.6)}
+    .mission h2{color:var(--accent3);margin-top:0}
+    .mission p{color:#dcebf0}
+
+    .sidebar .subscribe{display:flex;flex-direction:column;gap:8px}
+    .input, textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    button.cta{background:linear-gradient(90deg,var(--accent),var(--accent2));border:none;padding:10px 14px;border-radius:10px;color:#021927;font-weight:700;cursor:pointer}
+
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
+    .post-card{display:flex;gap:14px}
+    .post-card img{width:110px;height:70px;object-fit:cover;border-radius:10px}
+    .meta{color:var(--muted);font-size:13px}
+    .tags{display:flex;gap:6px;margin-top:8px}
+    .tag{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:999px;font-size:12px;color:var(--muted)}
+
+    .team{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .member{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:12px;border-radius:12px;text-align:center}
+    .avatar{width:72px;height:72px;border-radius:12px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-weight:700;background:var(--glass)}
+
+    footer{margin-top:28px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+    .latest{display:flex;flex-direction:column;gap:12px}
+    .latest .card-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+    /* responsive */
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .team{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:520px){.team{grid-template-columns:1fr}.member,.post-card{flex-direction:row}}
+
+    /* Comments & likes */
+    .controls{display:flex;gap:8px;align-items:center}
+    .like{display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);cursor:pointer}
+    .comments{margin-top:8px}
+    .comment{background:rgba(255,255,255,0.02);padding:10px;border-radius:8px;margin-bottom:8px}
+    .small{font-size:13px;color:var(--muted)}
+
+    a.work-link{color:var(--accent2);text-decoration:underline}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">VM</div>
+        <div>
+          <h1>Vigías Mediáticos</h1>
+          <p class="lead">Colegio Francisco de Paula Santander — Fomentando Conocimiento</p>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#mision">Nuestra Misión</a></li>
+          <li><a href="#noticias">Noticias</a></li>
+          <li><a href="#publicidad">Publicidad</a></li>
+          <li><a href="#participacion">Participación</a></li>
+          <li><a href="#ultimas">Últimas Noticias</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+      <div class="card mission">
+        <h2>Nuestra Misión</h2>
+        <p>Buscamos promover el interés y la comprensión de los medios de comunicación en nuestra comunidad educativa a través de artículos, videos y podcasts; aspiramos a enriquecer el aprendizaje y la interacción con el mundo de la información. Hacemos seguimiento a noticias y piezas publicitarias para evaluar sesgos, desinformación, noticias falsas y manipulación de la información.</p>
+
+        <div style="margin-top:12px;" class="tags">
+          <span class="tag">Análisis</span>
+          <span class="tag">Noticias</span>
+          <span class="tag">Publicidad</span>
+          <span class="tag">Podcasts</span>
+        </div>
+
+        <hr style="margin:16px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+
+        <h3 id="noticias">Noticias — Espacio Creativo</h3>
+        <p class="small">En este espacio exploramos el género noticioso como uno de los escenarios más polémicos e interesantes a partir del cual construir reflexiones acerca de nuestra identidad latinoamericana con el grado 9o.</p>
+
+        <div class="grid" style="margin-top:10px">
+          <!-- Example post 1 -->
+          <article class="card post-card" data-id="post1">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=60" alt="shorts">
+            <div>
+              <h4>Explora los shorts sobre educación mediática, grado 9o</h4>
+              <div class="meta">Diana Lozano • 8 comentarios</div>
+              <p class="small">Aquí encontrarás contenido producido por los y las estudiantes de grado 9o. ¿Te has preguntado qué es un reel? ¿Qué es una página web? ¿Qué...</p>
+              <div class="controls">
+                <button class="like" data-target="likes-post1">❤ <span id="likes-post1">1</span></button>
+                <a class="work-link" href="#" onclick="alert('Ir a trabajo completo (placeholder)')">Ver trabajo</a>
+              </div>
+              <div class="comments" id="comments-post1"></div>
+              <div style="margin-top:8px;display:flex;gap:8px">
+                <input class="input" placeholder="Escribe un comentario..." id="input-post1">
+                <button class="cta" onclick="addComment('post1')">Comentar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Example post 2 -->
+          <article class="card post-card" data-id="post2">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=60" alt="multimedia">
+            <div>
+              <h4>Explora contenido multimedia educativo en Colegio Francisco de Paula Santander</h4>
+              <div class="meta">Diana Lozano • 3 comentarios</div>
+              <p class="small">La educación ha evolucionado significativamente en las últimas décadas. Hoy en día, el uso de contenido multimedia en las aulas se ha...</p>
+              <div class="controls">
+                <button class="like" data-target="likes-post2">❤ <span id="likes-post2">3</span></button>
+                <a class="work-link" href="#" onclick="alert('Ir a trabajo completo (placeholder)')">Ver trabajo</a>
+              </div>
+              <div class="comments" id="comments-post2"></div>
+              <div style="margin-top:8px;display:flex;gap:8px">
+                <input class="input" placeholder="Escribe un comentario..." id="input-post2">
+                <button class="cta" onclick="addComment('post2')">Comentar</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <hr style="margin:16px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+
+        <h3 id="publicidad">Publicidad — Espacio Creativo</h3>
+        <p class="small">Uno de los géneros más interesantes para explorar en nuestro observatorio es la publicidad. En esta ocasión grado 8vo nos presenta una perspectiva interesante de la publicidad como vehículo de mensajes poderosos acerca de la noción de identidad en nuestro país y de cómo podemos reflexionar acerca de ello.</p>
+
+        <p class="small">Enlaces a trabajos de publicidad: <a href="#" class="work-link" onclick="alert('Abrir trabajos de Publicidad (placeholder)')">Ver proyectos de grado 8º</a></p>
+
+      </div>
+
+      <aside class="sidebar">
+        <div class="card">
+          <h3>Últimas Noticias</h3>
+          <div class="latest">
+            <div class="card-row">
+              <div>
+                <strong>Aprende comunicación mediática: noticias, podcast y anuncios</strong>
+                <div class="small">Diana Lozano • 1 comentario</div>
+              </div>
+              <div><a class="work-link" href="#" onclick="alert('Leer más')">Leer más</a></div>
+            </div>
+            <div class="card-row">
+              <div>
+                <strong>Explora los shorts sobre educación mediática, grado 9o</strong>
+                <div class="small">Diana Lozano • 8</div>
+              </div>
+              <div><a class="work-link" href="#" onclick="alert('Leer más')">Leer más</a></div>
+            </div>
+          </div>
+
+          <hr style="margin:12px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+
+          <h4>Suscríbete al boletín</h4>
+          <div class="subscribe">
+            <input class="input" placeholder="Tu nombre">
+            <input class="input" placeholder="Tu email">
+            <label style="font-size:13px;color:var(--muted)"><input type="checkbox"> Sí, suscríbeme al newsletter</label>
+            <button class="cta">Suscribirse</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px;">
+          <h4>Participación — Comunidad Activa</h4>
+          <p class="small">Fomentamos la participación activa de nuestra comunidad estudiantil y docente a través de la participación en eventos y la publicación y divulgación de nuestras experiencias. Crear un espacio de diálogo y reflexión es fundamental para el desarrollo de una cultura mediática consciente y crítica.</p>
+
+          <p style="margin-top:12px"><strong>Contacto rápido</strong><br>Email: dianalozano2@gmail.com<br>Dirección: Calle 23 sur No. 27-27</p>
+
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <a href="#" title="Facebook">FB</a>
+            <a href="#" title="Instagram">IG</a>
+            <a href="#" title="X">X</a>
+            <a href="#" title="TikTok">TT</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="card" id="equipo" style="margin-top:18px">
+      <h2>Equipo — Conoce a Nuestro Equipo</h2>
+      <div class="team" style="margin-top:12px">
+        <div class="member">
+          <div class="avatar">DL</div>
+          <strong>Diana María Lozano Prat</strong>
+          <p class="small">Docente y líder del proyecto. Doctora en Educación (Universidad Distrital). Investigación en alfabetización mediática crítica.</p>
+        </div>
+
+        <div class="member">
+          <div class="avatar">V</div>
+          <strong>Valentina Loaiza Moyano (903)</strong>
+          <p class="small">Tengo 14 años, estoy en grado 9º y me gusta que el proyecto ayude a crear conciencia sobre el uso de redes sociales.</p>
+        </div>
+
+        <div class="member">
+          <div class="avatar">S</div>
+          <strong>Sara Garzón (901)</strong>
+          <p class="small">Tengo 15 años. El proyecto es educativo y ayuda a entender entornos comunicativos y reconocer sesgos en las noticias.</p>
+        </div>
+
+        <div class="member">
+          <div class="avatar">AD</div>
+          <strong>Ángel David Jiménez (901)</strong>
+          <p class="small">Web Master y encargado de reunir y publicar los trabajos del grupo.</p>
+        </div>
+
+        <div class="member">
+          <div class="avatar">SB</div>
+          <strong>Sebastián Barrera (901)</strong>
+          <p class="small">Tengo 14 años; me gusta que el proyecto ayude a un correcto uso del lenguaje.</p>
+        </div>
+
+        <div class="member">
+          <div class="avatar">DA</div>
+          <strong>Danna Alegría (901)</strong>
+          <p class="small"></p>
+        </div>
+
+        <div class="member">
+          <div class="avatar">MT</div>
+          <strong>Miguel Trujillo (901)</strong>
+          <p class="small">Tengo 15 años; me interesa la tecnología y aprender su manejo y lenguaje.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="card" id="contacto" style="margin-top:18px">
+      <h2>Contacto y Ubicación</h2>
+      <p class="small">Email: dianalozano2@gmail.com • Calle 23 sur No. 27-27 • Bogotá, Colombia</p>
+
+      <form onsubmit="event.preventDefault(); alert('Formulario de contacto (demo): ' + document.getElementById('msg').value)">
+        <div style="display:flex;gap:8px;margin-top:8px;flex-direction:column">
+          <input class="input" placeholder="Nombre" required>
+          <input class="input" placeholder="Email" required>
+          <textarea id="msg" class="input" placeholder="Mensaje" rows="4"></textarea>
+          <button class="cta" type="submit">Enviar mensaje</button>
+        </div>
+      </form>
+
+      <div style="margin-top:12px">
+        <strong>Redes</strong>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+          <a href="#">X</a>
+          <a href="#">TikTok</a>
+        </div>
+      </div>
+
+    </section>
+
+    <footer>
+      <div>
+        © 2035 Vigías Mediáticos - Colegio Francisco de Paula Santander. Powered and secured by Wix
+      </div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <a href="#">Política de Privacidad</a>
+        <a href="#">Declaración de Accesibilidad</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Simple like & comments system using localStorage (demo only)
+    function initLikes(){
+      document.querySelectorAll('.like').forEach(btn=>{
+        const target = btn.getAttribute('data-target');
+        btn.addEventListener('click', ()=>{
+          const el = document.getElementById(target);
+          let v = parseInt(el.textContent||'0'); v++; el.textContent = v;
+          localStorage.setItem(target, v);
+        });
+        const stored = localStorage.getItem(btn.getAttribute('data-target'));
+        if(stored) document.getElementById(btn.getAttribute('data-target')).textContent = stored;
+      });
+    }
+
+    function addComment(postId){
+      const input = document.getElementById('input-'+postId);
+      const text = input.value.trim();
+      if(!text) return alert('Escribe un comentario.');
+      const listId = 'comments-'+postId;
+      const comments = JSON.parse(localStorage.getItem(listId)||'[]');
+      const comment = {text:text, date:new Date().toLocaleString()};
+      comments.push(comment);
+      localStorage.setItem(listId, JSON.stringify(comments));
+      input.value='';
+      renderComments(postId);
+    }
+
+    function renderComments(postId){
+      const listId = 'comments-'+postId;
+      const container = document.getElementById(listId);
+      container.innerHTML='';
+      const comments = JSON.parse(localStorage.getItem(listId)||'[]');
+      comments.slice().reverse().forEach(c=>{
+        const div = document.createElement('div'); div.className='comment';
+        div.innerHTML = `<div style=\"display:flex;justify-content:space-between;align-items:center\"><strong class=\"small\">Estudiante</strong><span class=\"small\">${c.date}</span></div><p>${escapeHtml(c.text)}</p>`;
+        container.appendChild(div);
+      });
+    }
+
+    function escapeHtml(unsafe) {
+      return unsafe.replace(/[&<>\"']/g, function(m) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":"&#039;"})[m]; });
+    }
+
+    // init
+    document.addEventListener('DOMContentLoaded', ()=>{
+      initLikes();
+      renderComments('post1'); renderComments('post2');
+    });
+  </script>
+</body>
+</html>
